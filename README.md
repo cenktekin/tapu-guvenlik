@@ -8,7 +8,7 @@
 - **📊 Arazi Yapılaşma Simülatörü:** Seçeceğiniz arazi türüne (Tarla, Zeytinlik vs.) göre 2026 güncel mevzuat kuralları çerçevesinde ne kadarlık bir yapı inşa edebileceğinizi görsel grafiklerle (Chart.js) hesaplayın.
 - **🚩 Dolandırıcılık Sinyalleri (Red Flags):** İlanlarda sıkça karşılaşılan yanıltıcı söylemlerin ("İmara Açılıyor", "Çevresi Kapalı", vs.) gerçek anlamlarını tek tıkla öğrenin.
 - **✅ Interaktif Kontrol Listesi:** Alım sürecinde "Neredeyim?" ve "Neyi unuttum?" sorularını gidermek için kullanabileceğiniz interaktif liste.
-- **📚 Kapsamlı Emlak Sözlüğü:** Resmi "Tapu Terimleri" rehberinden derlenmiş, kolay arama motoru olan ve kelimelerin üzerine gelince açılan (tooltip) detaylı tapu sözlüğü.
+- **📚 Kapsamlı Emlak Sözlüğü:** Resmi "Tapu Terimleri" rehberinden derlenmiş, yazım hatası ve Türkçe karakter toleranslı (Fuse.js) araması olan ve kelimelerin üzerine gelince açılan (tooltip) detaylı tapu sözlüğü.
 - **🌙 Gece Modu Desteği:** Rahat okuma için göz yormayan, cihazlara tam uyumlu (Responsive) "Dark Mode" arayüzü.
 
 ## 🚀 Başlangıç & Kurulum
@@ -33,8 +33,9 @@ Bu projeyi kendi ortamınızda çalıştırmak veya geliştirmek çok kolay! Her
 
 - **HTML5 & CSS3**
 - **Vanilla JavaScript** (Modern ES6 Standartları)
-- **TailwindCSS** (CDN üzerinden, yüksek performanslı arayüz için)
-- **Chart.js** (Veri görselleştirme ve simülatörler için)
+- **TailwindCSS** (CDN üzerinden; Play CDN `3.4.16` sürümüne pinli — bu CDN CORS başlığı göndermediği için SRI kullanılamıyor)
+- **Chart.js** (`4.5.0`, SRI + `crossorigin` ile)
+- **Fuse.js** (`7.1.0`, sözlük aramasında SRI + `crossorigin` ile)
 - **Python 3** (yalnız geliştirme/veri hattı: PDF'ten sözlük çıkarımı ve HTML'e enjeksiyon — sitenin çalışması için gerekmez)
 
 ## 📄 Proje Dosyaları
@@ -61,6 +62,8 @@ python parse_dict.py  # output.txt → dictionary.json
 
 ## 🌐 Canlı Demo (GitHub Pages)
 
-Uygulamanın yayındaki en güncel versiyonunu **[Canlı Demo Linki](https://cenktekin.github.io/tapu-guvenlik/)** adresinden inceleyebilirsiniz. 
+Uygulamanın yayındaki en güncel versiyonunu **[Canlı Demo Linki](https://cenktekin.github.io/tapu-guvenlik/)** adresinden inceleyebilirsiniz.
+
+Yayın kaynağı **`main` dalının kökü** (Settings → Pages). `main`'e push edilen her commit elle senkron gerekmeden yayına girer; `gh-pages` dalı artık kullanılmıyor. 
 
 *- Bu veri seti resmi kaynaklardan derlense de, kesin yasal tavsiye yerine genel rehberlik amacı taşır. Alım/Satım işlemlerinizden önce daima güncel Tapu veya Belediye kurumlarından doğrudan teyit alınız.*

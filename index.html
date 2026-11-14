@@ -5,13 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tapu ve Arazi Güvenlik Rehberi 2026</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Play CDN pins the version; no integrity hash: cdn.tailwindcss.com sends no CORS header,
+         so SRI + crossorigin would block the script. Computed sha384-mS5Uq7sE90lgbBDN8xgf34ibEgbZo4gB3tfLY40ZRle+M188BQw8onzNHg6GUZaA -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"
+        integrity="sha384-XcdcwHqIPULERb2yDEM4R0XaQKU3YnDsrTmjACBZyfdVVqjh6xQ4/DCMd7XLcA6Y"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.1.0/dist/fuse.min.js"
+        integrity="sha384-P/y/5cwqUn6MDvJ9lCHJSaAi2EoH3JSeEdyaORsQMPgbpvA+NvvUqik7XH2YGBjb"
+        crossorigin="anonymous"></script>
     <style>
         /* Chart Container Styling per Requirements */
         .chart-container {
@@ -145,6 +152,11 @@
 
     <!-- Header -->
     <header class="bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 sticky top-0 z-50">
+        <div role="alert"
+            class="bg-amber-400 dark:bg-amber-500 text-stone-950 text-xs md:text-sm font-semibold text-center px-4 py-2 border-b border-amber-600 dark:border-amber-700">
+            ⚠️ Yasal uyarı: Bu site yalnızca genel bilgilendirme amaçlıdır; resmî kurum görüşü, hukuki veya yatırım
+            danışmanlığı değildir. İşlem yapmadan önce tapu müdürlüğüne ve bir avukata danışın.
+        </div>
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"
                 class="flex items-center space-x-2 group cursor-pointer">
@@ -609,31 +621,71 @@
             const listContainer = document.getElementById('glossaryList');
             const searchInput = document.getElementById('glossarySearch');
 
+            // Fuse.js is case/diacritic sensitive, so match on normalized text (ı→i, ş→s, ğ→g, …)
+            const normalizeTr = (s) => s
+                .toLocaleLowerCase('tr')
+                .replace(/ı/g, 'i')
+                .replace(/ş/g, 's')
+                .replace(/ğ/g, 'g')
+                .replace(/ü/g, 'u')
+                .replace(/ö/g, 'o')
+                .replace(/ç/g, 'c')
+                .replace(/â/g, 'a')
+                .replace(/î/g, 'i')
+                .replace(/û/g, 'u')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            // Sort keys alphabetically using Turkish locale
+            const termKeys = Object.keys(dictData).sort((a, b) => a.localeCompare(b, 'tr'));
+            const searchEntries = termKeys.map(term => ({
+                term,
+                normalizedTerm: normalizeTr(term),
+                normalizedDef: normalizeTr(dictData[term])
+            }));
+
+            const fuse = typeof Fuse !== 'undefined'
+                ? new Fuse(searchEntries, {
+                    keys: ['normalizedTerm'],
+                    threshold: 0.2,
+                    ignoreLocation: true,
+                    minMatchCharLength: 3
+                })
+                : null;
+
+            // Fuzzy term match first (typo/diacritic tolerant), then exact substring matches on term/definition
+            const matchEntries = (query) => {
+                if (!query) return searchEntries;
+
+                const hits = new Map();
+                if (fuse && query.length >= 3) {
+                    fuse.search(query).forEach(result => hits.set(result.item.term, result.item));
+                }
+                searchEntries.forEach(entry => {
+                    if (hits.has(entry.term)) return;
+                    if (entry.normalizedTerm.includes(query) || entry.normalizedDef.includes(query)) {
+                        hits.set(entry.term, entry);
+                    }
+                });
+                return [...hits.values()];
+            };
+
             // Populate list
             const renderList = (filter = '') => {
                 listContainer.innerHTML = '';
 
-                // Sort keys alphabetically using Turkish locale
-                const termKeys = Object.keys(dictData).sort((a, b) => a.localeCompare(b, 'tr'));
+                const results = matchEntries(normalizeTr(filter));
 
-                let count = 0;
-                termKeys.forEach(term => {
-                    // Filter using Turkish locale lowercase
-                    const termLower = term.toLocaleLowerCase('tr');
-                    const filterLower = filter.toLocaleLowerCase('tr');
-                    const defLower = dictData[term].toLocaleLowerCase('tr');
-
-                    if (termLower.includes(filterLower) || defLower.includes(filterLower)) {
-                        const div = document.createElement('div');
-                        div.className = 'glossary-item tooltip-term px-4 py-2 bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-full text-sm font-semibold text-stone-700 dark:text-stone-300 cursor-help select-none';
-                        div.setAttribute('data-term', term);
-                        div.textContent = term;
-                        listContainer.appendChild(div);
-                        count++;
-                    }
+                results.forEach(entry => {
+                    const div = document.createElement('div');
+                    div.className = 'glossary-item tooltip-term px-4 py-2 bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-full text-sm font-semibold text-stone-700 dark:text-stone-300 cursor-help select-none';
+                    div.setAttribute('data-term', entry.term);
+                    div.textContent = entry.term;
+                    listContainer.appendChild(div);
                 });
-                if (count === 0) {
-                    listContainer.innerHTML = '<p class="text-stone-500 italic p-4">Sonuç bulunamadı.</p>';
+
+                if (results.length === 0) {
+                    listContainer.innerHTML = '<p class="text-stone-500 italic p-4">Sonuç bulunamadı. Yazımı kontrol edin veya daha kısa bir terim deneyin.</p>';
                 }
             };
 
