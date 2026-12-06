@@ -58,8 +58,8 @@
         }
 
         .active-tab {
-            background-color: #D97706;
-            /* amber-600 */
+            background-color: #b45309;
+            /* amber-700: beyaz metin 5.02:1 (WCAG AA) */
             color: white;
         }
 
@@ -73,7 +73,7 @@
         }
 
         .tooltip-term:hover {
-            color: #D97706;
+            color: #92400e;
             background-color: #fef3c7;
         }
 
@@ -133,11 +133,15 @@
             color: #1c1917;
             /* stone-900 */
         }
+
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+        .focus\:not-sr-only:focus{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}
     </style>
 </head>
 
 <body
     class="bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-200 font-sans antialiased selection:bg-amber-100 selection:text-amber-900">
+    <a href="#checklist" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-amber-400 focus:text-stone-950 focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">İçeriğe atla</a>
 
     <!-- Chosen Palette: Warm Neutrals (Stone/Sand) with Amber/Orange accents for warnings and Emerald for safety. 
          Rationale: Creates a grounded, serious, yet accessible tone suitable for legal/real estate advice. -->
@@ -166,12 +170,12 @@
                     Tapu Güvenlik 2026</h1>
             </a>
             <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-stone-600 dark:text-stone-400">
-                <a href="#glossary" class="hover:text-amber-600 transition">Sözlük</a>
-                <a href="#workflow" class="hover:text-amber-600 transition">İşlem Adımları</a>
-                <a href="#simulator" class="hover:text-amber-600 transition">Ne Yapılabilir?</a>
-                <a href="#redflags" class="hover:text-amber-600 transition">Dolandırıcılık Sinyalleri</a>
+                <a href="#glossary" class="hover:text-amber-800 dark:hover:text-amber-300 transition">Sözlük</a>
+                <a href="#workflow" class="hover:text-amber-800 dark:hover:text-amber-300 transition">İşlem Adımları</a>
+                <a href="#simulator" class="hover:text-amber-800 dark:hover:text-amber-300 transition">Ne Yapılabilir?</a>
+                <a href="#redflags" class="hover:text-amber-800 dark:hover:text-amber-300 transition">Dolandırıcılık Sinyalleri</a>
 
-                <button id="theme-toggle" type="button"
+                <button id="theme-toggle" type="button" aria-label="Karanlık ve açık tema arasında geçiş yap" aria-pressed="false"
                     class="ml-4 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-700 focus:outline-none focus:ring-4 focus:ring-stone-200 dark:focus:ring-stone-700 rounded-lg text-sm p-2.5 transition-colors">
                     <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
                         xmlns="http://www.w3.org/2000/svg">
@@ -231,15 +235,15 @@
                 <!-- Tabs -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-1 mb-6 bg-stone-100 dark:bg-stone-900 p-1 rounded-xl"
                     id="workflowTabs">
-                    <button
+                    <button type="button"
                         class="workflow-tab active-tab py-3 px-4 rounded-lg text-sm font-bold transition focus:outline-none"
                         data-target="step1">1. Masa Başı Kontrol</button>
-                    <button
+                    <button type="button"
                         class="workflow-tab py-3 px-4 rounded-lg text-sm font-bold text-stone-500 hover:text-stone-700 dark:text-stone-300 transition focus:outline-none"
-                        data-target="step2">2. Saha & Resmi Teyit</button>
-                    <button
+                        data-target="step2">2. Saha &amp; Resmi Teyit</button>
+                    <button type="button"
                         class="workflow-tab py-3 px-4 rounded-lg text-sm font-bold text-stone-500 hover:text-stone-700 dark:text-stone-300 transition focus:outline-none"
-                        data-target="step3">3. Satış & Devir</button>
+                        data-target="step3">3. Satış &amp; Devir</button>
                 </div>
 
                 <!-- Content Panels -->
@@ -275,7 +279,7 @@
                         <div class="flex items-start gap-4">
                             <div class="bg-amber-100 p-3 rounded-full text-2xl">🏢</div>
                             <div>
-                                <h4 class="text-lg font-bold text-stone-800 dark:text-stone-200">Resmi Kurum & Saha
+                                <h4 class="text-lg font-bold text-stone-800 dark:text-stone-200">Resmi Kurum &amp; Saha
                                     Kontrolü</h4>
                                 <p class="text-stone-600 dark:text-stone-400 mt-1">İlanlardaki "İmarlı" sözüne
                                     inanmayın. Resmi belge
@@ -354,19 +358,19 @@
                         <label class="block text-sm font-semibold text-stone-700 dark:text-stone-300 mb-3">Arazi Türü
                             Seçin:</label>
                         <div class="space-y-2">
-                            <button
+                            <button type="button"
                                 class="sim-btn w-full text-left px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-50 dark:bg-stone-950 hover:border-amber-500 transition focus:ring-2 focus:ring-amber-500 bg-amber-50 border-amber-500"
                                 data-type="tarla" onclick="updateSimulator('tarla', this)">
                                 <span class="font-bold block">🌾 Tarla (Tarım Arazisi)</span>
                                 <span class="text-xs text-stone-500">Bağ evi, Çiftlik evi hayali</span>
                             </button>
-                            <button
+                            <button type="button"
                                 class="sim-btn w-full text-left px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-50 dark:bg-stone-950 hover:border-amber-500 transition focus:ring-2 focus:ring-amber-500"
                                 data-type="zeytin" onclick="updateSimulator('zeytin', this)">
                                 <span class="font-bold block">🫒 Zeytinlik</span>
                                 <span class="text-xs text-stone-500">Koruma altındaki alanlar</span>
                             </button>
-                            <button
+                            <button type="button"
                                 class="sim-btn w-full text-left px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-50 dark:bg-stone-950 hover:border-amber-500 transition focus:ring-2 focus:ring-amber-500"
                                 data-type="tiny" onclick="updateSimulator('tiny', this)">
                                 <span class="font-bold block">🚚 Tiny House / Konteyner</span>
@@ -526,7 +530,7 @@
             <div
                 class="bg-white dark:bg-stone-900 p-6 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800">
                 <input type="text" id="glossarySearch" placeholder="Terim ara (örn. İfraz, İpotek)..."
-                    class="w-full px-4 py-3 rounded-lg border border-stone-300 dark:border-stone-700 focus:ring-2 focus:ring-amber-500 mb-6 bg-stone-50 dark:bg-stone-950 transition outline-none text-stone-800 dark:text-stone-200 placeholder-stone-400">
+                    class="w-full px-4 py-3 rounded-lg border border-stone-300 dark:border-stone-700 focus:ring-2 focus:ring-amber-500 mb-6 bg-stone-50 dark:bg-stone-950 transition outline-none text-stone-800 dark:text-stone-200 placeholder-stone-500 dark:placeholder-stone-400">
                 <div id="glossaryList"
                     class="flex flex-wrap gap-3 h-[300px] overflow-y-auto pr-2 custom-scrollbar content-start">
                     <!-- JS will populate -->
@@ -558,17 +562,14 @@
 
     </main>
 
-    <footer
-        class="bg-stone-100 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 py-8 text-center text-sm text-stone-500">
+    <footer aria-label="Yasal bilgilendirme ve kaynak"
+        class="bg-stone-100 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 py-8 text-center text-sm text-stone-600 dark:text-stone-400">
         <p>Bu uygulama bilgilendirme amaçlıdır. Resmi tavsiye niteliği taşımaz. Yatırım yapmadan önce mutlaka
             avukatınıza danışın.</p>
         <p class="mt-2">Kaynak: Tapu ve Arazi Rehberi 2026</p>
     </footer>
 
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-
-
-    <div id="global-tooltip"></div>
 
 
     <div id="global-tooltip"></div>
@@ -842,11 +843,11 @@
             // Update Buttons State
             document.querySelectorAll('.sim-btn').forEach(b => {
                 b.classList.remove('bg-amber-50', 'border-amber-500');
-                b.classList.add('border-stone-200 dark:border-stone-800');
+                b.classList.add('border-stone-200', 'dark:border-stone-800');
             });
             if (btnElement) {
                 btnElement.classList.add('bg-amber-50', 'border-amber-500');
-                btnElement.classList.remove('border-stone-200 dark:border-stone-800');
+                btnElement.classList.remove('border-stone-200', 'dark:border-stone-800');
             }
 
             // Update Chart
@@ -961,7 +962,7 @@
     </script>
 
     <!-- Footer / Credits -->
-    <footer class="py-8 mt-12 border-t border-stone-200 dark:border-stone-800 text-center">
+    <footer aria-label="Açık kaynak proje bağlantısı" class="py-8 mt-12 border-t border-stone-200 dark:border-stone-800 text-center">
         <div class="flex justify-center items-center gap-2 text-stone-600 dark:text-stone-400">
             <span>Açık Kaynak Proje</span>
             <span>&bull;</span>

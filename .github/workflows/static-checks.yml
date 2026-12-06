@@ -1,0 +1,37 @@
+name: static-checks
+
+# Amac: HTML gecerliligi + kirik ic/dosya referansi regresyonunu her push/PR'da yakala.
+# Kapsam bilincli olarak dar: derleme/test yok (statik site), sadece iki deterministik kapi.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html-validate:
+    name: HTML gecerliligi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: html-validate 9.7.2 (pinli)
+        run: npx --yes html-validate@9.7.2 index.html infografik.html
+
+  references:
+    name: Ic referans kontrolu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Capa ve yerel dosya referanslari
+        run: node .github/scripts/check-refs.cjs

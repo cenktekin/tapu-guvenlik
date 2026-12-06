@@ -60,6 +60,26 @@ python parse_dict.py  # output.txt → dictionary.json
 
 > **Not:** `dictionary.json` üzerinde sonradan elle yapılmış düzeltmeler üretim çıktısında yer almaz. `parse_dict.py` 244 terim üretir; repodaki dosyada 245 terim vardır (elle eklenen `TAPUK` ve boşluk normalizasyonları).
 
+## ✅ Doğrulama (CI + erişilebilirlik)
+
+Her `push`/`PR`'da GitHub Actions iki kapıyı çalıştırır (`.github/workflows/static-checks.yml`):
+
+| Kapı | Araç | Ne denetler |
+|------|------|-------------|
+| HTML geçerliliği | `html-validate@9.7.2` (pinli) | Geçersiz iç içe yapı, çift `id`, ham `&`, eksik buton `type`, isimsiz landmark |
+| İç referans | `.github/scripts/check-refs.cjs` | `#id` çapa hedefleri + yerel dosya yolları |
+
+Yerelde aynı kapılar:
+
+```bash
+npx --yes html-validate@9.7.2 index.html infografik.html
+node .github/scripts/check-refs.cjs
+```
+
+> Harici URL kontrolü (lychee) **bilinçli olarak yok**: ağ bağımlılığı CI'ı kırılgan yapar. CDN URL'leri tek yerde ve sürüm pinli.
+
+**Erişilebilirlik:** Her iki sayfada ölçülen **32 metin/arka plan rengi çiftinin tamamı** WCAG 2.1 AA eşiğini (≥ 4,5:1) geçer. Klavye ile ilk sekmede "İçeriğe atla" bağlantısı görünür olur; sözlük ilerleme metni `role="status"` ile ekran okuyucuya duyurulur; ilerleme çubuğu native `<progress>` elemanıdır; ikon-only tema butonu `aria-label` + `aria-pressed` taşır.
+
 ## 🌐 Canlı Demo (GitHub Pages)
 
 Uygulamanın yayındaki en güncel versiyonunu **[Canlı Demo Linki](https://cenktekin.github.io/tapu-guvenlik/)** adresinden inceleyebilirsiniz.

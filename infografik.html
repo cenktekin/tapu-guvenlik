@@ -52,6 +52,15 @@
         .material-card:hover {
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
+
+        .progress-bar{-webkit-appearance:none;appearance:none;border:none;border-radius:9999px;overflow:hidden;background-color:#e2e8f0;height:0.625rem;width:100%;display:block}
+        .progress-bar::-webkit-progress-bar{background-color:#e2e8f0;border-radius:9999px}
+        .progress-bar::-webkit-progress-value{background-color:#0f766e;border-radius:9999px;transition:width .5s}
+        .progress-bar::-moz-progress-bar{background-color:#0f766e;border-radius:9999px;transition:width .5s}
+        .progress-bar.complete::-webkit-progress-value{background-color:#22c55e}
+        .progress-bar.complete::-moz-progress-bar{background-color:#22c55e}
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+        .focus\:not-sr-only:focus{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}
     </style>
     <!-- Chosen Palette: Fresh & Bold (Teal, Orange, Indigo) -->
     <!-- Application Structure Plan:
@@ -72,6 +81,7 @@
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <a href="#limits" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-amber-400 focus:text-stone-950 focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">İçeriğe atla</a>
 
     <!-- Header Section -->
     <header class="bg-teal-700 text-white shadow-lg sticky top-0 z-50">
@@ -85,13 +95,13 @@
                 <span class="text-3xl">🛡️</span>
                 <div>
                     <h1 class="text-xl md:text-2xl font-bold tracking-tight">Tapu Güvenlik 2026</h1>
-                    <p class="text-teal-200 text-xs md:text-sm">Dolandırıcılık Önleme ve Mevzuat Rehberi</p>
+                    <p class="text-teal-100 text-xs md:text-sm">Dolandırıcılık Önleme ve Mevzuat Rehberi</p>
                 </div>
             </div>
             <nav class="hidden md:flex space-x-6 text-sm font-medium">
-                <a href="#limits" class="hover:text-orange-300 transition-colors">İmar Limitleri</a>
-                <a href="#process" class="hover:text-orange-300 transition-colors">Süreç</a>
-                <a href="#redflags" class="hover:text-orange-300 transition-colors">Tuzaklar</a>
+                <a href="#limits" class="hover:text-orange-100 transition-colors">İmar Limitleri</a>
+                <a href="#process" class="hover:text-orange-100 transition-colors">Süreç</a>
+                <a href="#redflags" class="hover:text-orange-100 transition-colors">Tuzaklar</a>
             </nav>
         </div>
     </header>
@@ -100,9 +110,9 @@
 
         <!-- Introduction -->
         <section class="text-center max-w-4xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Arazi Alırken <span class="text-orange-600">Dikkat!</span></h2>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Arazi Alırken <span class="text-orange-700">Dikkat!</span></h2>
             <p class="text-lg text-slate-600 leading-relaxed">
-                2026 yılı itibarıyla Türkiye'de tarla, zeytinlik ve arsa alım-satım kuralları çok net çizgilerle belirlenmiştir. 
+                2026 yılı itibarıyla Türkiye'de tarla, zeytinlik ve arsa alım-satım kuralları çok net çizgilerle belirlenmiştir.
                 "Hobi bahçesi", "Tiny House" veya "İmarlı Tarla" vaatlerine kanmadan önce gerçek verileri inceleyin.
             </p>
         </section>
@@ -220,7 +230,7 @@
                 <!-- Step 2 -->
                 <div class="material-card p-6 border-t-4 border-orange-500 relative">
                     <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
-                    <h4 class="text-xl font-bold text-orange-900 mt-4 mb-2 text-center">Resmi & Saha Kontrolü</h4>
+                    <h4 class="text-xl font-bold text-orange-900 mt-4 mb-2 text-center">Resmi &amp; Saha Kontrolü</h4>
                     <p class="text-sm text-slate-600 mb-4 text-center">İlanlara değil, resmi evraka güvenin.</p>
                     <hr class="border-slate-100 my-3">
                     <ul class="text-sm space-y-2 text-slate-700">
@@ -291,13 +301,11 @@
                     <span class="text-sm text-slate-500">İlerlemek için kutucukları işaretleyin</span>
                     <div class="text-right">
                         <span class="text-sm font-bold text-slate-700">Tamamlanan:</span>
-                        <span id="progress-text" class="text-lg font-extrabold text-teal-600 ml-2">0/9</span>
+                        <span id="progress-text" class="text-lg font-extrabold text-teal-700 ml-2" role="status" aria-live="polite">0/9</span>
                     </div>
                 </div>
                 <!-- Progress Bar -->
-                <div class="w-full bg-slate-200 rounded-full h-2.5 mt-2">
-                    <div id="progress-bar" class="bg-teal-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
+                <progress id="progress-bar" class="progress-bar w-full h-2.5 mt-2" max="100" value="0" aria-label="Kontrol listesi tamamlanma oranı">0%</progress>
             </div>
         </section>
 
@@ -309,7 +317,7 @@
             <p class="text-sm max-w-2xl mx-auto mb-8">
                 Bu infografik bilgilendirme amaçlıdır. Yatırım kararı vermeden önce mutlaka bir avukat, harita mühendisi veya şehir plancısına danışınız. Resmi kurum görüşü yerine geçmez.
             </p>
-            <div class="text-xs text-slate-600">
+            <div class="text-xs text-slate-400">
                 &copy; 2026 Tüm Hakları Saklıdır.
             </div>
         </div>
@@ -478,17 +486,11 @@
             const total = checkboxes.length;
             const percent = (checkedCount / total) * 100;
 
-            progressBar.style.width = percent + '%';
+            progressBar.value = Math.round(percent);
             progressText.innerText = `${checkedCount}/${total}`;
 
             // Visual feedback on complete
-            if (checkedCount === total) {
-                progressBar.classList.remove('bg-teal-600');
-                progressBar.classList.add('bg-green-500');
-            } else {
-                progressBar.classList.add('bg-teal-600');
-                progressBar.classList.remove('bg-green-500');
-            }
+            progressBar.classList.toggle('complete', checkedCount === total);
         }
     </script>
 </body>
